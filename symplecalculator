@@ -1,0 +1,57 @@
+def simple_calculator():
+    """
+    A simple calculator program that asks the user for two numbers,
+    then performs and displays the results of all basic arithmetic operations
+    (addition, subtraction, multiplication, and division).
+    """
+    # Removed: print("Welcome to the Simple Python Calculator!")
+    # Removed: print("Please enter two numbers, and I will perform all basic operations.")
+
+    # Get the first number from the user
+    while True:
+        try:
+            num1_str = input("Enter the first number: ")
+            num1 = float(num1_str) # Use float to allow decimal numbers
+            break # Exit loop if input is valid
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+    # Get the second number from the user
+    while True:
+        try:
+            num2_str = input("Enter the second number: ")
+            num2 = float(num2_str) # Use float to allow decimal numbers
+            break # Exit loop if input is valid
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+    print("\n--- Results ---")
+
+    # Perform and print Addition
+    add_result = num1 + num2
+    # Format the result to avoid excessive decimal places for whole numbers
+    add_display = int(add_result) if add_result == int(add_result) else add_result
+    print(f"{num1_str} + {num2_str} = {add_display}")
+
+    # Perform and print Subtraction
+    subtract_result = num1 - num2
+    subtract_display = int(subtract_result) if subtract_result == int(subtract_result) else subtract_result
+    print(f"{num1_str} - {num2_str} = {subtract_display}")
+
+    # Perform and print Multiplication
+    multiply_result = num1 * num2
+    multiply_display = int(multiply_result) if multiply_result == int(multiply_result) else multiply_result
+    print(f"{num1_str} * {num2_str} = {multiply_display}")
+
+    # Perform and print Division (with zero check)
+    if num2 == 0:
+        print(f"{num1_str} / {num2_str} = Error: Division by zero is not allowed.")
+    else:
+        divide_result = num1 / num2
+        # Division often results in floats, so less aggressive int conversion
+        divide_display = int(divide_result) if divide_result == int(divide_result) else divide_result
+        print(f"{num1_str} / {num2_str} = {divide_display}")
+
+# Call the function to run the calculator
+if __name__ == "__main__":
+    simple_calculator()
